@@ -1,4 +1,4 @@
-![time_sync_flow.png](https://bitbucket.org/repo/BReLjK/images/4042013653-time_sync_flow.png)
+![time_sync_flow.png](./time_sync_flow.png)
 
 ### `PING` message (type 0)
 
