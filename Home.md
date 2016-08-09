@@ -1,6 +1,3 @@
-Surviveler wiki
-===============
-
 # Surviveler protocol
 
 The surviveler protocol is based on TCP transport.
