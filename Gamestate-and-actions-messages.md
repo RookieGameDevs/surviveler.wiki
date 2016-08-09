@@ -1,4 +1,4 @@
-### `GAMESTATE` message (type 6)
+## `GAMESTATE` message (type 6)
 
 The **gamestate** message type (type *6*) is used to transmit the game state
 from the server to the clients.
@@ -168,7 +168,7 @@ The **move** payload contains the following data:
 
 --------------------------------------------------------------------------------
 
-### `BUILD` message (type 8)
+## `BUILD` message (type 8)
 
 The **build** message type (type *8*) is used to communicate the intention to
 build a structure.
@@ -195,7 +195,7 @@ The **build** payload contains the following data:
 
 --------------------------------------------------------------------------------
 
-### `REPAIR` message (type 9)
+## `REPAIR` message (type 9)
 
 The **repair** message type (type *9*) is used to communicate the intention to
 repair a structure which construction was not completed.
@@ -214,7 +214,7 @@ The **repair** payload contains the following data:
 
 --------------------------------------------------------------------------------
 
-### `ATTACK` message (type 10)
+## `ATTACK` message (type 10)
 
 The **attack** message type (type *10*) is used to communicate the intention to
 attack an entity.
