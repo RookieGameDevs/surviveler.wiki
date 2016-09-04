@@ -1,0 +1,195 @@
+# UI super-simple framework proposal
+
+## Abstract
+
+We need a simple and easy to use ui framework that would work on top of our
+rendering engine. Typical use cases are:
+
+ 1. game menu
+ 2. avatar + health bar
+ 3. class-specific stuff (buildings for engineers...)
+ 4. interaction with in-game objects (computers, posters...)
+
+## Main idea
+
+We will have a single ui container that will handle the whole ui (**single
+global ui**). The ui is used to query for all the widgets using their id. The
+widget id can be provided in the resource in case we need to reference it from
+somewhere in the code.
+
+## The UI tree
+
+The UI class is going to be the container of the whole user interface. It's not
+a widget, but will implicitly build a window during it's construction. The
+window is going to be the root widget of the ui tree. While it's possible to
+create multiple windows, my idea is that we will need only one, that will cover
+the whole space on the viewport.
+
+After the window we will have complex widgets that are just composition of more
+simple widgets. Being them resources they are going to be cached and never
+re-created.
+
+If the renderer, or the game package will expose a simple wrapper around
+textured rectangles, the ui framework will be generic and can be redistributed
+for fun and profit.
+
+## Sizing and positioning
+
+In order to keep things simple we are going to use either **relative
+positioning** on the parent or anchors (only with parents and siblings, *qml-style*).
+In my idea we won't need *rows*, *columns* or *grids*. We could make use of the
+**positioners** with the same semantic they have in qml, but I would not like to
+introduce them until we have a specific use case for them. We would need
+*margins* with the same semantic they have in qml, either specific to a single
+anchor or to all the anchors.
+
+## Interaction handling
+
+**TBD**
+
+## UI resource format
+
+A generic ui resource is going to work like all the resources we have right now.
+Few considerations:
+
+ 1. A widget can be both a container of a group of widgets or a single widget.
+ 2. The widgets contained inside the the parent widget defined in the resource
+ can be both pointers to other resources, or inline definitions of widgets.
+ **NOTE**: in case of inline definitions we are not caching it anymore.
+ 3. While defining the anchor, we can refer to a generic *sibling*, in this case
+ the sibling defined just before the current widget is used. In case no sibling
+ are defined still, the parent is used. **ORDER MATTERS**.
+
+### A (pretty stupid) example of complex widget definition
+
+Note that no anchor is defined here, because this widget is supposed to be
+reused.
+
+```javascript
+{
+	"type": "ui.widgets.Rect",
+	// Rect should be able to handle either a background color or an image
+	"background": [255, 0, 0, 1],
+	"foreground": [0, 255, 0, 1],
+	"height": 20,
+	"margin": 10,
+	// Simply hours and minutes one next to the other
+	"children": [
+		{
+			"type": "ui.widgets.Text",
+			"text": "12",
+			"anchor": {
+				"hCenter": "parent.hCenter",
+				"up": "parent.up",
+				"left": "parent.left",
+				"right": "parent.vCenter",
+				"down": "parent.down"
+			},
+			"margin": 5
+		},
+		{
+			"type": "ui.widgets.Text",
+			"text": "30",
+			"anchor": {
+				"hCenter": "parent.hCenter",
+				"up": "parent.up",
+				// The following is the same as parent.vCenter because it refers
+				// to the previously defined sibling.
+				"left": "sibling.left",
+				"right": "parent.right",
+				"down": "parent.down"
+			},
+			"margin": 5
+		}
+	]
+}
+```
+
+### An example of a widget containing both inline definitions and references (with overrides)
+
+```javascript
+{
+	"id": "main menu",
+	"type": "ui.widgets.Rect",
+	"background": [0, 0, 255, 1]
+	"anchor": {
+		"vCenter": "parent.vCenter",
+		"hCenter": "parent.hCenter"
+	},
+	"width": 100,
+	"height": 100,
+	"children": [
+		{
+			"type": "ui.widgets.Rect",
+			// Rect should be able to handle either a background color or an image
+			"image": "/ui/images/header.png",
+			"anchor": {
+				"vCenter": "parent.vCenter",
+				"hCenter": "parent.hCenter",
+				"up": "parent.up",
+				"left": "parent.left",
+				"right": "parent.right",
+			},
+			"height": 20,
+			"margin": 10
+		},
+		{
+			"type": "ui.widgets.Text",
+			"text": "The award winning game",
+			"anchor": {
+				"vCenter": "parent.vCenter",
+				"hCenter": "parent.hCenter",
+				// Refers to the previously defined sibling
+				"up": "sibling.down",
+				"left": "parent.left",
+				"right": "parent.right",
+			},
+			"height": 20,
+			"margin": 10
+		},
+		{
+			"type": "ui.widgets.Button",
+			"text": "Start new game",
+			"anchor": {
+				"vCenter": "parent.vCenter",
+				"hCenter": "parent.hCenter",
+				// Refers to the previously defined sibling
+				"up": "sibling.down",
+				"left": "parent.left",
+				"right": "parent.right",
+			},
+			"height": 20,
+			"margin": 10
+		},
+		{
+			// We are referencing a widget defined in its own resource
+			"ref": "/ui/widgets/timer"
+			// And here we add the positioning information.
+			"anchor": {
+				"vCenter": "parent.vCenter",
+				"hCenter": "parent.hCenter",
+				// Refers to the previously defined sibling
+				"up": "sibling.up",
+				"left": "parent.left",
+				"right": "parent.right",
+			}
+			// The data defined here is going to be used to override the data
+			// defined in the widget resource.
+		}
+	]
+}
+```
+
+In this example the declared resource defines a widget of type Rect with both
+width and height 100. It contains an image header, a text subtitle and a button:
+all defined inline. Then there's the timer, right after the button.
+
+## Dynamic import of widget implementations
+
+In order to change the behavior of a widget we should provide a simple way to
+add plugins that could be loaded at runtime. The implementation of the widget
+should be declared into the ui resource.
+
+## Optional support for modding
+
+**TBD**
