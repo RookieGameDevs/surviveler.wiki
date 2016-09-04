@@ -13,9 +13,8 @@ rendering engine. Typical use cases are:
 ## Main idea
 
 We will have a single ui container that will handle the whole ui (**single
-global ui**). The ui is used to query for all the widgets using their id. The
-widget id can be provided in the resource in case we need to reference it from
-somewhere in the code.
+global ui**). The ui is used to keep track of the widgets that are actually
+displayed. Click picking, widget creation and updates are its main concern.
 
 ## The UI tree
 
@@ -86,7 +85,7 @@ reused.
 
 ```javascript
 {
-	"type": "ui.widgets.Rect",
+	"type": "ui.widgets.Timer",
 	// Rect should be able to handle either a background color or an image
 	"background": [255, 0, 0, 1],
 	"foreground": [0, 255, 0, 1],
@@ -95,6 +94,9 @@ reused.
 	// Simply hours and minutes one next to the other
 	"children": [
 		{
+			// This id can be used internally in the ui.widgets.Timer class to
+			// set the appropriate value.
+			"id": "hour",
 			"type": "ui.widgets.Text",
 			"text": "12",
 			"anchor": {
@@ -107,6 +109,9 @@ reused.
 			"margin": 5
 		},
 		{
+			// This id can be used internally in the ui.widgets.Timer class to
+			// set the appropriate value.
+			"id": "minute",
 			"type": "ui.widgets.Text",
 			"text": "30",
 			"anchor": {
@@ -128,7 +133,6 @@ reused.
 
 ```javascript
 {
-	"id": "main menu",
 	"type": "ui.widgets.Rect",
 	"background": [0, 0, 255, 1]
 	"anchor": {
