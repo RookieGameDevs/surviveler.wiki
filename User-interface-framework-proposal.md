@@ -37,9 +37,10 @@ for fun and profit.
 **WORK IN PROGRESS**
 
  - **Widget**: base class for widgets; exposes the positioning and sizing
-     - **Rect**: exposes background (for plain colors) or image (for texture)
+     - **Rect**: make use of background (for plain colors) or image (for
+       texture) and foreground (for the content)
          - **Window**: fullscreen rect used as main container
-         - **Text**: exposes foreground (for the text content) and text
+         - **Text**: make use of text and font_size
              - **Button**: used to handle user interaction
              - **Input**: used to handle user interaction
 
@@ -99,13 +100,12 @@ reused.
 			"id": "hour",
 			"type": "ui.widgets.Text",
 			"text": "12",
-			"anchor": {
-				"hCenter": "parent.hCenter",
-				"up": "parent.up",
-				"left": "parent.left",
-				"right": "parent.vCenter",
-				"down": "parent.down"
-			},
+			"anchor.hCenter": "parent.hCenter",
+			"anchor.up": "parent.up",
+			"anchor.left": "parent.left",
+			"anchor.right": "parent.vCenter",
+			"anchor.down": "parent.down"
+			"font_size": 10,
 			"margin": 5
 		},
 		{
@@ -114,15 +114,16 @@ reused.
 			"id": "minute",
 			"type": "ui.widgets.Text",
 			"text": "30",
-			"anchor": {
-				"hCenter": "parent.hCenter",
-				"up": "parent.up",
-				// The following is the same as parent.vCenter because it refers
-				// to the previously defined sibling.
-				"left": "sibling.left",
-				"right": "parent.right",
-				"down": "parent.down"
-			},
+			"anchor.hCenter": "parent.hCenter",
+			"anchor.up": "parent.up",
+			// The following is the same as parent.vCenter because it refers
+			// to the previously defined sibling. In this specific case it could
+			// also refer to the sibilng using it's widget-relative id:
+			// hour.left
+			"anchor.left": "sibling.left",
+			"anchor.right": "parent.right",
+			"anchor.down": "parent.down"
+			"font_size": 10,
 			"margin": 5
 		}
 	]
@@ -146,41 +147,37 @@ reused.
 			"type": "ui.widgets.Rect",
 			// Rect should be able to handle either a background color or an image
 			"image": "/ui/images/header.png",
-			"anchor": {
-				"vCenter": "parent.vCenter",
-				"hCenter": "parent.hCenter",
-				"up": "parent.up",
-				"left": "parent.left",
-				"right": "parent.right",
-			},
+			"anchor.vCenter": "parent.vCenter",
+			"anchor.hCenter": "parent.hCenter",
+			"anchor.up": "parent.up",
+			"anchor.left": "parent.left",
+			"anchor.right": "parent.right",
 			"height": 20,
 			"margin": 10
 		},
 		{
 			"type": "ui.widgets.Text",
 			"text": "The award winning game",
-			"anchor": {
-				"vCenter": "parent.vCenter",
-				"hCenter": "parent.hCenter",
-				// Refers to the previously defined sibling
-				"up": "sibling.down",
-				"left": "parent.left",
-				"right": "parent.right",
-			},
+			"anchor.vCenter": "parent.vCenter",
+			"anchor.hCenter": "parent.hCenter",
+			// Refers to the previously defined sibling
+			"anchor.up": "sibling.down",
+			"anchor.left": "parent.left",
+			"anchor.right": "parent.right",
+			"font_size": 16,
 			"height": 20,
 			"margin": 10
 		},
 		{
 			"type": "ui.widgets.Button",
 			"text": "Start new game",
-			"anchor": {
-				"vCenter": "parent.vCenter",
-				"hCenter": "parent.hCenter",
-				// Refers to the previously defined sibling
-				"up": "sibling.down",
-				"left": "parent.left",
-				"right": "parent.right",
-			},
+			"anchor.vCenter": "parent.vCenter",
+			"anchor.hCenter": "parent.hCenter",
+			// Refers to the previously defined sibling
+			"anchor.up": "sibling.down",
+			"anchor.left": "parent.left",
+			"anchor.right": "parent.right",
+			"font_size": 10,
 			"height": 20,
 			"margin": 10
 		},
@@ -188,14 +185,12 @@ reused.
 			// We are referencing a widget defined in its own resource
 			"ref": "/ui/widgets/timer"
 			// And here we add the positioning information.
-			"anchor": {
-				"vCenter": "parent.vCenter",
-				"hCenter": "parent.hCenter",
-				// Refers to the previously defined sibling
-				"up": "sibling.up",
-				"left": "parent.left",
-				"right": "parent.right",
-			}
+			"anchor.vCenter": "parent.vCenter",
+			"anchor.hCenter": "parent.hCenter",
+			// Refers to the previously defined sibling
+			"anchor.up": "sibling.up",
+			"anchor.left": "parent.left",
+			"anchor.right": "parent.right",
 			// The data defined here is going to be used to override the data
 			// defined in the widget resource.
 		}
