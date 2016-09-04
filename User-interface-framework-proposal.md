@@ -33,6 +33,25 @@ If the renderer, or the game package will expose a simple wrapper around
 textured rectangles, the ui framework will be generic and can be redistributed
 for fun and profit.
 
+## UI components
+
+**WORK IN PROGRESS**
+
+ - Widget: base class for widgets; exposes the positioning and sizing
+     - Rect: exposes background (for plain colors) or image (for texture)
+         - Window: fullscreen rect used as main container
+         - Text: exposes foreground (for the text content) and text
+             - Button: used to handle user interaction
+             - Input: used to handle user interaction
+
+More specific widgets should usually inherit Rect and will most likely contain
+the specific behavior and/or a composition of child widgets.
+
+Examples:
+
+ - HealthBar: Rect with behavior related to the health property.
+ - Timer: Text that changes accordingly to time time property.
+
 ## Sizing and positioning
 
 In order to keep things simple we are going to use either **relative
@@ -45,7 +64,7 @@ anchor or to all the anchors.
 
 ## Interaction handling
 
-**TBD**
+**WORK IN PROGRESS**
 
 ## UI resource format
 
