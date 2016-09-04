@@ -37,25 +37,25 @@ for fun and profit.
 
 **WORK IN PROGRESS**
 
- - Widget: base class for widgets; exposes the positioning and sizing
-     - Rect: exposes background (for plain colors) or image (for texture)
-         - Window: fullscreen rect used as main container
-         - Text: exposes foreground (for the text content) and text
-             - Button: used to handle user interaction
-             - Input: used to handle user interaction
+ - **Widget**: base class for widgets; exposes the positioning and sizing
+     - **Rect**: exposes background (for plain colors) or image (for texture)
+         - **Window**: fullscreen rect used as main container
+         - **Text**: exposes foreground (for the text content) and text
+             - **Button**: used to handle user interaction
+             - **Input**: used to handle user interaction
 
 More specific widgets should usually inherit Rect and will most likely contain
 the specific behavior and/or a composition of child widgets.
 
 Examples:
 
- - HealthBar: Rect with behavior related to the health property.
- - Timer: Text that changes accordingly to time time property.
+ - **HealthBar**: **Rect** with color behavior related to the health property.
+ - **Timer**: **Text** that changes accordingly to time time property.
 
 ## Sizing and positioning
 
-In order to keep things simple we are going to use either **relative
-positioning** on the parent or anchors (only with parents and siblings, *qml-style*).
+In order to keep things simple we are going to use either **relative positioning**
+on the parent or anchors (only with parents and siblings, *qml-style*).
 In my idea we won't need *rows*, *columns* or *grids*. We could make use of the
 **positioners** with the same semantic they have in qml, but I would not like to
 introduce them until we have a specific use case for them. We would need
