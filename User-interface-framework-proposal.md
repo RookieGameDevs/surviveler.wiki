@@ -6,9 +6,9 @@ We need a simple and easy to use ui framework that would work on top of our
 rendering engine. Typical use cases are:
 
  1. game menu
- 2. avatar + health bar
- 3. class-specific stuff (buildings for engineers...)
- 4. interaction with in-game objects (computers, posters...)
+ 1. avatar + health bar
+ 1. class-specific stuff (buildings for engineers...)
+ 1. interaction with in-game objects (computers, posters...)
 
 ## Main idea
 
@@ -34,23 +34,15 @@ for fun and profit.
 
 ## UI components
 
-**WORK IN PROGRESS**
-
- - **Widget**: base class for widgets; exposes the positioning and sizing
-     - **Rect**: make use of background (for plain colors) or image (for
-       texture) and foreground (for the content)
-         - **Window**: fullscreen rect used as main container
-         - **Text**: make use of text and font_size
-             - **Button**: used to handle user interaction
-             - **Input**: used to handle user interaction
+This is *still* a **work in progress**.
 
 More specific widgets should usually inherit Rect and will most likely contain
 the specific behavior and/or a composition of child widgets.
 
 Examples:
 
- - **HealthBar**: **Rect** with color behavior related to the health property.
- - **Timer**: **Text** that changes accordingly to time time property.
+* **HealthBar**: **Rect** with color behavior related to the health property.
+* **Timer**: **Text** that changes accordingly to time time property.
 
 ## Sizing and positioning
 
@@ -64,7 +56,7 @@ anchor or to all the anchors.
 
 ## Interaction handling
 
-**WORK IN PROGRESS**
+This is *still* a **work in progress**.
 
 ## UI resource format
 
@@ -72,10 +64,10 @@ A generic ui resource is going to work like all the resources we have right now.
 Few considerations:
 
  1. A widget can be both a container of a group of widgets or a single widget.
- 2. The widgets contained inside the the parent widget defined in the resource
+ 1. The widgets contained inside the the parent widget defined in the resource
  can be both pointers to other resources, or inline definitions of widgets.
  **NOTE**: in case of inline definitions we are not caching it anymore.
- 3. While defining the anchor, we can refer to a generic *sibling*, in this case
+ 1. While defining the anchor, we can refer to a generic *sibling*, in this case
  the sibling defined just before the current widget is used. In case no sibling
  are defined still, the parent is used. **ORDER MATTERS**.
 
@@ -86,47 +78,47 @@ reused.
 
 ```javascript
 {
-	"type": "ui.widgets.Timer",
-	// Rect should be able to handle either a background color or an image
-	"background": [255, 0, 0, 1],
-	"foreground": [0, 255, 0, 1],
-	"height": 20,
-	"margin": 10,
-	// Simply hours and minutes one next to the other
-	"children": [
-		{
-			// This id can be used internally in the ui.widgets.Timer class to
-			// set the appropriate value.
-			"id": "hour",
-			"type": "ui.widgets.Text",
-			"text": "12",
-			"anchor.hCenter": "parent.hCenter",
-			"anchor.up": "parent.up",
-			"anchor.left": "parent.left",
-			"anchor.right": "parent.vCenter",
-			"anchor.down": "parent.down"
-			"font_size": 10,
-			"margin": 5
-		},
-		{
-			// This id can be used internally in the ui.widgets.Timer class to
-			// set the appropriate value.
-			"id": "minute",
-			"type": "ui.widgets.Text",
-			"text": "30",
-			"anchor.hCenter": "parent.hCenter",
-			"anchor.up": "parent.up",
-			// The following is the same as parent.vCenter because it refers
-			// to the previously defined sibling. In this specific case it could
-			// also refer to the sibilng using it's widget-relative id:
-			// hour.left
-			"anchor.left": "sibling.left",
-			"anchor.right": "parent.right",
-			"anchor.down": "parent.down"
-			"font_size": 10,
-			"margin": 5
-		}
-	]
+    "type": "ui.widgets.Timer",
+    // Rect should be able to handle either a background color or an image
+    "background": [255, 0, 0, 1],
+    "foreground": [0, 255, 0, 1],
+    "height": 20,
+    "margin": 10,
+    // Simply hours and minutes one next to the other
+    "children": [
+        {
+            // This id can be used internally in the ui.widgets.Timer class to
+            // set the appropriate value.
+            "id": "hour",
+            "type": "ui.widgets.Text",
+            "text": "12",
+            "anchor.hCenter": "parent.hCenter",
+            "anchor.up": "parent.up",
+            "anchor.left": "parent.left",
+            "anchor.right": "parent.vCenter",
+            "anchor.down": "parent.down"
+            "font_size": 10,
+            "margin": 5
+        },
+        {
+            // This id can be used internally in the ui.widgets.Timer class to
+            // set the appropriate value.
+            "id": "minute",
+            "type": "ui.widgets.Text",
+            "text": "30",
+            "anchor.hCenter": "parent.hCenter",
+            "anchor.up": "parent.up",
+            // The following is the same as parent.vCenter because it refers
+            // to the previously defined sibling. In this specific case it could
+            // also refer to the sibilng using it's widget-relative id:
+            // hour.left
+            "anchor.left": "sibling.left",
+            "anchor.right": "parent.right",
+            "anchor.down": "parent.down"
+            "font_size": 10,
+            "margin": 5
+        }
+    ]
 }
 ```
 
@@ -134,67 +126,67 @@ reused.
 
 ```javascript
 {
-	"type": "ui.widgets.Rect",
-	"background": [0, 0, 255, 1]
-	"anchor": {
-		"vCenter": "parent.vCenter",
-		"hCenter": "parent.hCenter"
-	},
-	"width": 100,
-	"height": 100,
-	"children": [
-		{
-			"type": "ui.widgets.Rect",
-			// Rect should be able to handle either a background color or an image
-			"image": "/ui/images/header.png",
-			"anchor.vCenter": "parent.vCenter",
-			"anchor.hCenter": "parent.hCenter",
-			"anchor.up": "parent.up",
-			"anchor.left": "parent.left",
-			"anchor.right": "parent.right",
-			"height": 20,
-			"margin": 10
-		},
-		{
-			"type": "ui.widgets.Text",
-			"text": "The award winning game",
-			"anchor.vCenter": "parent.vCenter",
-			"anchor.hCenter": "parent.hCenter",
-			// Refers to the previously defined sibling
-			"anchor.up": "sibling.down",
-			"anchor.left": "parent.left",
-			"anchor.right": "parent.right",
-			"font_size": 16,
-			"height": 20,
-			"margin": 10
-		},
-		{
-			"type": "ui.widgets.Button",
-			"text": "Start new game",
-			"anchor.vCenter": "parent.vCenter",
-			"anchor.hCenter": "parent.hCenter",
-			// Refers to the previously defined sibling
-			"anchor.up": "sibling.down",
-			"anchor.left": "parent.left",
-			"anchor.right": "parent.right",
-			"font_size": 10,
-			"height": 20,
-			"margin": 10
-		},
-		{
-			// We are referencing a widget defined in its own resource
-			"ref": "/ui/widgets/timer"
-			// And here we add the positioning information.
-			"anchor.vCenter": "parent.vCenter",
-			"anchor.hCenter": "parent.hCenter",
-			// Refers to the previously defined sibling
-			"anchor.up": "sibling.up",
-			"anchor.left": "parent.left",
-			"anchor.right": "parent.right",
-			// The data defined here is going to be used to override the data
-			// defined in the widget resource.
-		}
-	]
+    "type": "ui.widgets.Rect",
+    "background": [0, 0, 255, 1]
+    "anchor": {
+        "vCenter": "parent.vCenter",
+        "hCenter": "parent.hCenter"
+    },
+    "width": 100,
+    "height": 100,
+    "children": [
+        {
+            "type": "ui.widgets.Rect",
+            // Rect should be able to handle either a background color or an image
+            "image": "/ui/images/header.png",
+            "anchor.vCenter": "parent.vCenter",
+            "anchor.hCenter": "parent.hCenter",
+            "anchor.up": "parent.up",
+            "anchor.left": "parent.left",
+            "anchor.right": "parent.right",
+            "height": 20,
+            "margin": 10
+        },
+        {
+            "type": "ui.widgets.Text",
+            "text": "The award winning game",
+            "anchor.vCenter": "parent.vCenter",
+            "anchor.hCenter": "parent.hCenter",
+            // Refers to the previously defined sibling
+            "anchor.up": "sibling.down",
+            "anchor.left": "parent.left",
+            "anchor.right": "parent.right",
+            "font_size": 16,
+            "height": 20,
+            "margin": 10
+        },
+        {
+            "type": "ui.widgets.Button",
+            "text": "Start new game",
+            "anchor.vCenter": "parent.vCenter",
+            "anchor.hCenter": "parent.hCenter",
+            // Refers to the previously defined sibling
+            "anchor.up": "sibling.down",
+            "anchor.left": "parent.left",
+            "anchor.right": "parent.right",
+            "font_size": 10,
+            "height": 20,
+            "margin": 10
+        },
+        {
+            // We are referencing a widget defined in its own resource
+            "ref": "/ui/widgets/timer"
+            // And here we add the positioning information.
+            "anchor.vCenter": "parent.vCenter",
+            "anchor.hCenter": "parent.hCenter",
+            // Refers to the previously defined sibling
+            "anchor.up": "sibling.up",
+            "anchor.left": "parent.left",
+            "anchor.right": "parent.right",
+            // The data defined here is going to be used to override the data
+            // defined in the widget resource.
+        }
+    ]
 }
 ```
 
@@ -210,4 +202,4 @@ should be declared into the ui resource.
 
 ## Optional support for modding
 
-**TBD**
+This is *still* **to be defined**.
