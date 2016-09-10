@@ -36,13 +36,24 @@ for fun and profit.
 
 This is *still* a **work in progress**.
 
-More specific widgets should usually inherit Rect and will most likely contain
-the specific behavior and/or a composition of child widgets.
+We will have a set of basic components, the user is going to compose them to
+create the UI.
+
+* **Item**: the abstract base class for all the components (defines the
+  geometry)
+  * **Rect**: a rectangle item (defines a background color)
+  * **Text**: just a simple text objects (defines the font, text size and color)
+  * **Image**: a simple image
 
 Examples:
 
-* **HealthBar**: **Rect** with color behavior related to the health property.
-* **Timer**: **Text** that changes accordingly to time time property.
+* **Avatar**: just a simple **Image**.
+* **Button**: **Rect** containing a **Text**. The whole **Rect** will trigger an
+  event when clicked.
+* **HealthBar**: **Rect** with** with the foreground color to show the
+  percentage of health.
+* **Timer**: **Rect** containing a **Text** that changes accordingly to the
+  business logic.
 
 ## Sizing and positioning
 
@@ -60,6 +71,8 @@ This is *still* a **work in progress**.
 
 ## UI resource format
 
+### Outdated: better to rethink the format after prototyping the imperative definition of ui
+
 A generic ui resource is going to work like all the resources we have right now.
 Few considerations:
 
@@ -72,6 +85,7 @@ Few considerations:
  are defined still, the parent is used. **ORDER MATTERS**.
 
 ### A (pretty stupid) example of complex widget definition
+
 
 Note that no anchor is defined here, because this widget is supposed to be
 reused.
