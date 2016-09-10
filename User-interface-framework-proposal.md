@@ -32,14 +32,14 @@ If the renderer, or the game package will expose a simple wrapper around
 textured rectangles, the ui framework will be generic and can be redistributed
 for fun and profit.
 
-## UI components
+## UI items
 
 This is *still* a **work in progress**.
 
-We will have a set of basic components, the user is going to compose them to
+We will have a set of basic items, the user is going to compose them to
 create the UI.
 
-* **Item**: the abstract base class for all the components (defines the
+* **Item**: the abstract base class for all the items (defines the
   geometry)
   * **Rect**: a rectangle item (defines a background color)
   * **Text**: just a simple text objects (defines the font, text size and color)
@@ -69,6 +69,99 @@ anchor or to all the anchors.
 
 This is *still* a **work in progress**.
 
+## Imperative definition and instantiation of items
+
+Example of imperative definition of Button, and instantiation.
+
+```python
+class Button(Item):
+    """Button item class.
+
+    A simple button with colored background a text.
+    """
+
+    def __init__(
+            self,
+            parent=None, position=None, size=None, anchor=None, margin=None,
+            background=None, font=None, color=None, text=''):
+        """Constructor.
+
+        FIXME: find a proper way to define fonts.
+
+        :param parent: The parent item
+        :type parent: :class:`ui.item.Item`
+
+        :param position: The item position relative to the parent
+        :type position: :class:`tuple`
+
+        :param size: The position width and height
+        :type size: :class:`tuple`
+
+        :param anchor: The item anchor override
+        :type anchor: :class:`ui.item.Anchor`
+
+        :param margin: The item margin override
+        :type margin: :class:`ui.item.Margin`
+
+        :param background: The background color
+        :type background: :class:`tuple`
+
+        :param font: The text font
+        :type font: :class:`str`
+
+        :param color: The text color
+        :type color: :class:`tuple`
+
+        :param text: The text
+        :type text: :class:`str`
+        """
+        super().__init__(parent, position, size, anchor, margin)
+
+        # We are not setting position/anchor so the child item is going to
+        # fill the item.
+        self.addChild(
+            'background',
+            Rect(self, background=background),
+            # The color property of the child Rect instance is bound to the
+            # background property of the Button instance.
+            background='color')
+
+        # We are not setting position/anchor so the child item is going to
+        # fill the item.
+        self.addChild(
+            'label',
+            Text(self, font, color, text),
+            # The font, color and text properties of the child Text instance are
+            # bound to the font, color and text properties of the Button
+            # instance.
+            font='font', color='color', text='text')
+
+    def update(self, dt):
+        """Button update method.
+
+        NOTE: this is a noop
+
+        :param dt: The time delta since last update (in seconds)
+        :type dt: :class:`float`
+        """
+        pass
+
+# Here btn is a rect button with a green text saying "Button text" on it,
+# filling the whole screen.
+btn = Button(
+    background=(255, 0, 0),
+    font=REPRESENTATION_TO_BE_DEFINED,
+    color=(0, 255, 0),
+    text='Button text')
+
+# We can access (in read/write or read-only, depending on the original
+# definition) to the properties of the child items directly, thanks to property
+# binding.
+print(btn.font)
+btn.background = (0, 255, 0)
+btn.color = (0, 0, 255)
+```
+
 ## UI resource format
 
 ### Outdated: better to rethink the format after prototyping the imperative definition of ui
@@ -76,137 +169,12 @@ This is *still* a **work in progress**.
 A generic ui resource is going to work like all the resources we have right now.
 Few considerations:
 
- 1. A widget can be both a container of a group of widgets or a single widget.
- 1. The widgets contained inside the the parent widget defined in the resource
- can be both pointers to other resources, or inline definitions of widgets.
- **NOTE**: in case of inline definitions we are not caching it anymore.
+ 1. Items are built by composition.
+ 1. Child items can be both reference to other resources, or defined
+    inline.
  1. While defining the anchor, we can refer to a generic *sibling*, in this case
- the sibling defined just before the current widget is used. In case no sibling
- are defined still, the parent is used. **ORDER MATTERS**.
-
-### A (pretty stupid) example of complex widget definition
-
-
-Note that no anchor is defined here, because this widget is supposed to be
-reused.
-
-```javascript
-{
-    "type": "ui.widgets.Timer",
-    // Rect should be able to handle either a background color or an image
-    "background": [255, 0, 0, 1],
-    "foreground": [0, 255, 0, 1],
-    "height": 20,
-    "margin": 10,
-    // Simply hours and minutes one next to the other
-    "children": [
-        {
-            // This id can be used internally in the ui.widgets.Timer class to
-            // set the appropriate value.
-            "id": "hour",
-            "type": "ui.widgets.Text",
-            "text": "12",
-            "anchor.hCenter": "parent.hCenter",
-            "anchor.up": "parent.up",
-            "anchor.left": "parent.left",
-            "anchor.right": "parent.vCenter",
-            "anchor.down": "parent.down"
-            "font_size": 10,
-            "margin": 5
-        },
-        {
-            // This id can be used internally in the ui.widgets.Timer class to
-            // set the appropriate value.
-            "id": "minute",
-            "type": "ui.widgets.Text",
-            "text": "30",
-            "anchor.hCenter": "parent.hCenter",
-            "anchor.up": "parent.up",
-            // The following is the same as parent.vCenter because it refers
-            // to the previously defined sibling. In this specific case it could
-            // also refer to the sibilng using it's widget-relative id:
-            // hour.left
-            "anchor.left": "sibling.left",
-            "anchor.right": "parent.right",
-            "anchor.down": "parent.down"
-            "font_size": 10,
-            "margin": 5
-        }
-    ]
-}
-```
-
-### An example of a widget containing both inline definitions and references (with overrides)
-
-```javascript
-{
-    "type": "ui.widgets.Rect",
-    "background": [0, 0, 255, 1]
-    "anchor": {
-        "vCenter": "parent.vCenter",
-        "hCenter": "parent.hCenter"
-    },
-    "width": 100,
-    "height": 100,
-    "children": [
-        {
-            "type": "ui.widgets.Rect",
-            // Rect should be able to handle either a background color or an image
-            "image": "/ui/images/header.png",
-            "anchor.vCenter": "parent.vCenter",
-            "anchor.hCenter": "parent.hCenter",
-            "anchor.up": "parent.up",
-            "anchor.left": "parent.left",
-            "anchor.right": "parent.right",
-            "height": 20,
-            "margin": 10
-        },
-        {
-            "type": "ui.widgets.Text",
-            "text": "The award winning game",
-            "anchor.vCenter": "parent.vCenter",
-            "anchor.hCenter": "parent.hCenter",
-            // Refers to the previously defined sibling
-            "anchor.up": "sibling.down",
-            "anchor.left": "parent.left",
-            "anchor.right": "parent.right",
-            "font_size": 16,
-            "height": 20,
-            "margin": 10
-        },
-        {
-            "type": "ui.widgets.Button",
-            "text": "Start new game",
-            "anchor.vCenter": "parent.vCenter",
-            "anchor.hCenter": "parent.hCenter",
-            // Refers to the previously defined sibling
-            "anchor.up": "sibling.down",
-            "anchor.left": "parent.left",
-            "anchor.right": "parent.right",
-            "font_size": 10,
-            "height": 20,
-            "margin": 10
-        },
-        {
-            // We are referencing a widget defined in its own resource
-            "ref": "/ui/widgets/timer"
-            // And here we add the positioning information.
-            "anchor.vCenter": "parent.vCenter",
-            "anchor.hCenter": "parent.hCenter",
-            // Refers to the previously defined sibling
-            "anchor.up": "sibling.up",
-            "anchor.left": "parent.left",
-            "anchor.right": "parent.right",
-            // The data defined here is going to be used to override the data
-            // defined in the widget resource.
-        }
-    ]
-}
-```
-
-In this example the declared resource defines a widget of type Rect with both
-width and height 100. It contains an image header, a text subtitle and a button:
-all defined inline. Then there's the timer, right after the button.
+    the sibling defined just before the current widget is used. In case thera
+    are not yet sibilings defined, the parent is used. **ORDER MATTERS**.
 
 ## Dynamic import of widget implementations
 
