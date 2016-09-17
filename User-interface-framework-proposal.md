@@ -119,7 +119,7 @@ class Button(Item):
 
         # We are not setting position/anchor so the child item is going to
         # fill the item.
-        self.addChild(
+        self.add_child(
             'background',
             Rect(self, background=background),
             # The color property of the child Rect instance is bound to the
@@ -128,7 +128,7 @@ class Button(Item):
 
         # We are not setting position/anchor so the child item is going to
         # fill the item.
-        self.addChild(
+        self.add_child(
             'label',
             Text(self, font, color, text),
             # The font, color and text properties of the child Text instance are
