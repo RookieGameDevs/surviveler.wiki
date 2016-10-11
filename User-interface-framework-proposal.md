@@ -117,20 +117,20 @@ class Button(Item):
         """
         super().__init__(parent, position, size, anchor, margin)
 
-        # We are not setting position/anchor so the child item is going to
-        # fill the item.
+        # We are setting the fill anchor, so that the child item will fill the
+        # parent one.
         self.add_child(
             'background',
-            Rect(self, background=background),
+            Rect(self, background=background, anchor=Anchor.fill()),
             # The color property of the child Rect instance is bound to the
             # background property of the Button instance.
             background='color')
 
-        # We are not setting position/anchor so the child item is going to
-        # fill the item.
+        # We are setting the fill anchor, so that the child item will fill the
+        # parent one.
         self.add_child(
             'label',
-            Text(self, font, color, text),
+            Text(self, font=font, color=color, text=text, anchor=Anchor.fill()),
             # The font, color and text properties of the child Text instance are
             # bound to the font, color and text properties of the Button
             # instance.
