@@ -172,9 +172,7 @@ Few considerations:
  1. Items are built by composition.
  1. Child items can be both reference to other resources, or defined
     inline.
- 1. While defining the anchor, we can refer to a generic *sibling*, in this case
-    the sibling defined just before the current widget is used. In case thera
-    are not yet sibilings defined, the parent is used. **ORDER MATTERS**.
+ 1. While defining the anchor, we can refer to a *sibling* by name.
 
 ## Dynamic import of widget implementations
 
