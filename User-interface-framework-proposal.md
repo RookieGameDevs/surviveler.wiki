@@ -63,7 +63,7 @@ In my idea we won't need *rows*, *columns* or *grids*. We could make use of the
 **positioners** with the same semantic they have in qml, but I would not like to
 introduce them until we have a specific use case for them. We would need
 *margins* with the same semantic they have in qml, either specific to a single
-anchor or to all the anchors.
+anchor or to all the anchors. Margins are applyied only to anchors.
 
 ## Interaction handling
 
@@ -121,20 +121,15 @@ class Button(Item):
         # parent one.
         self.add_child(
             'background',
-            Rect(self, background=background, anchor=Anchor.fill()),
-            # The color property of the child Rect instance is bound to the
-            # background property of the Button instance.
-            background='color')
+            Rect(self, background=background, anchor=Anchor.fill()))
 
         # We are setting the fill anchor, so that the child item will fill the
         # parent one.
         self.add_child(
             'label',
-            Text(self, font=font, color=color, text=text, anchor=Anchor.fill()),
-            # The font, color and text properties of the child Text instance are
-            # bound to the font, color and text properties of the Button
-            # instance.
-            font='font', color='color', text='text')
+            Text(
+              self, font=font, color=color, text=text,
+              anchor=Anchor.fill(), margin=Margin.symmetric(10)))
 
     def update(self, dt):
         """Button update method.
@@ -153,13 +148,6 @@ btn = Button(
     font=REPRESENTATION_TO_BE_DEFINED,
     color=(0, 255, 0),
     text='Button text')
-
-# We can access (in read/write or read-only, depending on the original
-# definition) to the properties of the child items directly, thanks to property
-# binding.
-print(btn.font)
-btn.background = (0, 255, 0)
-btn.color = (0, 0, 255)
 ```
 
 ## UI resource format
