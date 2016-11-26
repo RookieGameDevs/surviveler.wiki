@@ -50,8 +50,8 @@ Examples:
 * **Avatar**: just a simple **Image**.
 * **Button**: **Rect** containing a **Text**. The whole **Rect** will trigger an
   event when clicked.
-* **HealthBar**: **Rect** with** with the foreground color to show the
-  percentage of health.
+* **HealthBar**: **Rect** with the foreground color to show the percentage of
+  health.
 * **Timer**: **Rect** containing a **Text** that changes accordingly to the
   business logic.
 
@@ -149,25 +149,3 @@ btn = Button(
     color=(0, 255, 0),
     text='Button text')
 ```
-
-## UI resource format
-
-### Outdated: better to rethink the format after prototyping the imperative definition of ui
-
-A generic ui resource is going to work like all the resources we have right now.
-Few considerations:
-
- 1. Items are built by composition.
- 1. Child items can be both reference to other resources, or defined
-    inline.
- 1. While defining the anchor, we can refer to a *sibling* by name.
-
-## Dynamic import of widget implementations
-
-In order to change the behavior of a widget we should provide a simple way to
-add plugins that could be loaded at runtime. The implementation of the widget
-should be declared into the ui resource.
-
-## Optional support for modding
-
-This is *still* **to be defined**.
