@@ -21,7 +21,7 @@ displayed. Click picking, widget creation and updates are its main concern.
 The UI class is going to be the container of the whole user interface. It's not
 a widget, but will implicitly build a window during it's construction. The
 window is going to be the root widget of the ui tree. While it's possible to
-create multiple windows, my idea is that we will need only one, that will cover
+create multiple windows, the idea is that we will need only one, that will cover
 the whole space on the viewport.
 
 After the window we will have complex widgets that are just composition of more
@@ -33,8 +33,6 @@ textured rectangles, the ui framework will be generic and can be redistributed
 for fun and profit.
 
 ## UI items
-
-This is *still* a **work in progress**.
 
 We will have a set of basic items, the user is going to compose them to
 create the UI.
@@ -67,7 +65,21 @@ anchor or to all the anchors. Margins are applyied only to anchors.
 
 ## Interaction handling
 
-This is *still* a **work in progress**.
+The UI object exposes getters for functions to be called for event handling.
+Each event handler will take different parameters (depending on the event they
+are supposed to handle) and returns a bool: **True** in case the event needs to
+stop the propagation or **False** in case the event should be propagated. It's
+responsibility of the caller to take care of the propagation of the event after
+that.
+
+Actually the implemented functions are:
+
+* **mouse_click_event_handler**: the returned event handler is a function that
+  takes button, state and pos (type to be defined) and returns a bool.
+* **mouse_move_event_handler**: the returned event handler is a function that
+  takes pos as parameter and returns a bool.
+* **key_press_event_handler**: the returned event handler is a function that
+  takes key and state as parameters and returns a bool.
 
 ## Imperative definition and instantiation of items
 
