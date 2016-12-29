@@ -1,4 +1,4 @@
-# UI super-simple framework proposal
+# UI super-simple framework
 
 ## Abstract
 
